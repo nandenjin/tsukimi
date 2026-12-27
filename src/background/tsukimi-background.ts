@@ -1,1 +1,3 @@
-import './features/copyUrlAndTitle'
+import { registerCopyUrlAndTitle } from './features/copyUrlAndTitle.ts'
+
+registerCopyUrlAndTitle()
