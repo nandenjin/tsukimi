@@ -2,23 +2,21 @@
  * @file Provide context menu item to copy URL and Title of the page
  */
 
+import { isSecurePageUrl } from '../../lib/security.ts'
+
 /** Registration id for context menu item */
 const CONTEXT_MENU_ITEM_ID = 'copy-url-and-title'
 
-// Create context menu item
-chrome.contextMenus.create({
-  id: CONTEXT_MENU_ITEM_ID,
-  title: 'Copy URL and Title',
-  contexts: ['page'],
-})
-
-// Add event handler
-chrome.contextMenus.onClicked.addListener(async (info, tab) => {
-  // Check the clicked item
-  if (info.menuItemId !== CONTEXT_MENU_ITEM_ID) return
+/** Copy URL and Title of the page in the tab, if the page is a secure context */
+const copyUrlAndTitle = (tab: chrome.tabs.Tab, pageUrl = tab.url) => {
+  // Clipboard access is prohibited on non-secure pages
+  if (!isSecurePageUrl(pageUrl)) {
+    console.warn('Copy URL and Title is not available on non-secure pages')
+    return
+  }
 
   /** Id of current tab */
-  const tabId = tab?.id
+  const tabId = tab.id
   if (!tabId) {
     console.error('Failed to get tabId')
     return
@@ -28,6 +26,12 @@ chrome.contextMenus.onClicked.addListener(async (info, tab) => {
   chrome.scripting.executeScript({
     target: { tabId },
     func: () => {
+      // Clipboard access is prohibited on non-secure pages
+      if (!window.isSecureContext) {
+        console.warn('Copy URL and Title is not available on non-secure pages')
+        return
+      }
+
       /** Get URL of the page. Use canonical URL if exists
        *
        * **ℹ️ Must be called in page context**
@@ -89,4 +93,33 @@ chrome.contextMenus.onClicked.addListener(async (info, tab) => {
       console.log('Copied URL and Title')
     },
   })
-})
+}
+
+/** Register context menu item and its handler */
+export const registerCopyUrlAndTitle = () => {
+  // Create context menu item
+  chrome.contextMenus.create({
+    id: CONTEXT_MENU_ITEM_ID,
+    title: 'Copy URL and Title',
+    contexts: ['page'],
+    documentUrlPatterns: [
+      'https://*/*',
+      'http://localhost/*',
+      'http://*.localhost/*',
+      'http://127.0.0.1/*',
+    ],
+  })
+
+  // Add event handler
+  chrome.contextMenus.onClicked.addListener(async (info, tab) => {
+    // Check the clicked item
+    if (info.menuItemId !== CONTEXT_MENU_ITEM_ID) return
+
+    if (!tab) {
+      console.error('Failed to get tab')
+      return
+    }
+
+    copyUrlAndTitle(tab, info.pageUrl ?? tab.url)
+  })
+}

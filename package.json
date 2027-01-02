@@ -9,6 +9,7 @@
     "build": "tsc && vite build",
     "lint": "eslint .",
     "preview": "vite preview",
+    "test": "node --test",
     "format": "prettier --write \"**/*.{js,ts,tsx,jsx,json,md,yml,yaml}\"",
     "lintfix": "eslint . --fix",
     "prepare": "husky install"
