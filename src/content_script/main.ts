@@ -1,7 +1,9 @@
 import autoIconSrc from './autoicon/main.ts?script&module'
+import copyAsMarkdownSrc from './copyAsMarkdown/main.ts?script&module'
 
 const funcs = {
   autoIcon: autoIconSrc,
+  copyAsMarkdown: copyAsMarkdownSrc,
 }
 
 for (const [name, src] of Object.entries(funcs)) {

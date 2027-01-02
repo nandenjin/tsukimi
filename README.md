@@ -10,3 +10,4 @@ Utility as browser extension for scrapbox.io users
 
 - Autocomplete `.icon` while typing links
 - Copy URL and title in Cosense link syntax at any web pages
+- Copy selected text as Markdown from the editor's popup menu

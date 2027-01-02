@@ -51,11 +51,26 @@ export type Project = {
 }
 
 /**
+ * Popup Menu shown on text selection in the editor.
+ *
+ * @see https://scrapbox.io/scrapboxlab/Popup_Menu%E3%81%AB%E3%83%9C%E3%82%BF%E3%83%B3%E3%82%92%E8%BF%BD%E5%8A%A0%E3%81%99%E3%82%8B
+ */
+export type PopupMenu = {
+  addButton(button: {
+    /** Label, or a function returning it. Returning undefined disables the button. */
+    title: string | ((selection: string) => string | undefined)
+    /** Returning a string replaces the selection and closes the menu. undefined keeps it open. */
+    onClick: (selection: string) => string | undefined
+  }): void
+}
+
+/**
  * Type of `window.scrapbox`.
  */
 export type Scrapbox = EventEmitter & {
   Page: Page<Layout>
   Project: Project
+  PopupMenu: PopupMenu
 }
 
 declare global {
