@@ -1,6 +1,6 @@
 # tsukimi
 
-Utility as browser extension for scrapbox.io users
+Utility as browser extension for cosen.se users
 
 [![Version](https://img.shields.io/chrome-web-store/v/cnabeodkjobnolgplpcalkkkjgjkjbad?style=flat-square&logo=googlechrome&logoColor=ffffff)](https://chrome.google.com/webstore/detail/tsukimi/cnabeodkjobnolgplpcalkkkjgjkjbad)
 ![GitHub Workflow Status](https://img.shields.io/github/actions/workflow/status/nandenjin/tsukimi/ci.yaml?style=flat-square)
@@ -10,3 +10,4 @@ Utility as browser extension for scrapbox.io users
 
 - Autocomplete `.icon` while typing links
 - Copy URL and title in Cosense link syntax at any web pages
+- Copy selected text as Markdown from the editor's popup menu
