@@ -103,6 +103,7 @@ scrapbox.PopupMenu.addButton({
   onClick: (selection) => {
     const { text, hasTitle, sectionStarts } = resolveSelection(selection)
     const markdown = scrapboxToMarkdown(text, {
+      origin: location.origin,
       project: getProjectName(),
       hasTitle,
       sectionStarts,

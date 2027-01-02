@@ -7,7 +7,7 @@ const manifest = defineManifest({
   manifest_version: 3,
   name: 'Tsukimi',
   version: process.env.npm_package_version,
-  description: 'Useful toolkit for scrapbox.io as browser extension',
+  description: 'Useful toolkit for cosen.se as browser extension',
   homepage_url: 'https://github.com/nandenjin/tsukimi',
   minimum_chrome_version: '89',
   permissions: ['contextMenus', 'activeTab', 'scripting'],
@@ -17,7 +17,7 @@ const manifest = defineManifest({
   },
   content_scripts: [
     {
-      matches: ['https://scrapbox.io/*'],
+      matches: ['https://scrapbox.io/*', 'https://cosen.se/*'],
       js: ['src/content_script/main.ts'],
     },
   ],

@@ -14,7 +14,7 @@ type CursorPosition = {
  * Get current position of the cursor
  */
 export const getCursorPosition: () => CursorPosition = () => {
-  // https://scrapbox.io/takker/scrapbox-cursor-position-6
+  // https://cosen.se/takker/scrapbox-cursor-position-6
   const [cursorDOM] = document.getElementsByClassName('cursor')
 
   if (!(cursorDOM instanceof HTMLElement) || !scrapbox.Page.lines) {

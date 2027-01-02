@@ -11,18 +11,24 @@ type LineBlock = Extract<Block, { type: 'line' }>
 export type ConvertOptions = {
   /** Project name used to build page links */
   project: string
+  /** Origin used to build page links. Defaults to `https://cosen.se`. */
+  origin?: string
   /** Whether the first line is the page title */
   hasTitle?: boolean
   /** Per-source-line flags of `Line.section.start`. Derived from blank lines if omitted. */
   sectionStarts?: boolean[]
 }
 
+/** Link target info passed down to the renderers */
+type Project = { origin: string; name: string }
+
 /** Convert Cosense (Scrapbox) notation text into Markdown */
 export const scrapboxToMarkdown = (
   text: string,
   options: ConvertOptions
 ): string => {
-  const { project, hasTitle = false } = options
+  const { origin = 'https://cosen.se', hasTitle = false } = options
+  const project: Project = { origin, name: options.project }
   const lines = text.split('\n')
   const sectionStarts =
     options.sectionStarts ?? buildSectionStarts(lines, hasTitle)
@@ -78,7 +84,7 @@ const buildSectionStarts = (lines: string[], hasTitle: boolean): boolean[] =>
 const renderBlocks = (
   blocks: Block[],
   isHeadingSection: boolean,
-  project: string
+  project: Project
 ): string[] => {
   const chunks: string[] = []
   let currentList: string[] | null = null
@@ -174,7 +180,7 @@ const detectOrderedLine = (
   return null
 }
 
-const headingLineToMarkdown = (block: LineBlock, project: string): string =>
+const headingLineToMarkdown = (block: LineBlock, project: Project): string =>
   `## ${headingNodesToMarkdown(block.nodes, project).trim()}`
 
 /**
@@ -184,7 +190,7 @@ const headingLineToMarkdown = (block: LineBlock, project: string): string =>
  */
 const headingNodesToMarkdown = (
   nodes: ScrapboxNode[],
-  project: string
+  project: Project
 ): string =>
   nodes
     .map((node) => {
@@ -207,7 +213,7 @@ const headingNodesToMarkdown = (
  */
 const nodesToMarkdown = (
   nodes: ScrapboxNode[],
-  project: string,
+  project: Project,
   atLineStart = false
 ): string =>
   nodes
@@ -216,7 +222,7 @@ const nodesToMarkdown = (
 
 const nodeToMarkdown = (
   node: ScrapboxNode,
-  project: string,
+  project: Project,
   atLineStart: boolean
 ): string => {
   switch (node.type) {
@@ -236,7 +242,7 @@ const nodeToMarkdown = (
         return `[${node.href}](${buildPageUrl(project, node.href)})`
       }
       if (node.pathType === 'root') {
-        return `[${node.href}](https://scrapbox.io${encodeScrapboxPath(node.href)})`
+        return `[${node.href}](${project.origin}${encodeScrapboxPath(node.href)})`
       }
       return node.content ? `[${node.content}](${node.href})` : `<${node.href}>`
     }
@@ -257,7 +263,7 @@ const nodeToMarkdown = (
       if (!node.path) return node.raw
       const url =
         node.pathType === 'root'
-          ? `https://scrapbox.io${encodeScrapboxPath(node.path)}`
+          ? `${project.origin}${encodeScrapboxPath(node.path)}`
           : buildPageUrl(project, node.path)
       return `[${node.path}](${url})`
     }
@@ -314,7 +320,7 @@ const codeBlockToMarkdown = (block: CodeBlock): string => {
   return `\`\`\`${lang}\n${block.content}\n\`\`\``
 }
 
-const tableToMarkdown = (block: Table, project: string): string => {
+const tableToMarkdown = (block: Table, project: Project): string => {
   const rows = block.cells
   if (rows.length === 0) return ''
 
@@ -339,8 +345,8 @@ const tableToMarkdown = (block: Table, project: string): string => {
 }
 
 /** Cosense's own URLs encode spaces in page titles as `_`, not `%20` */
-const buildPageUrl = (project: string, title: string): string =>
-  `https://scrapbox.io/${project}/${encodeURIComponent(title).replace(/%20/g, '_')}`
+const buildPageUrl = (project: Project, title: string): string =>
+  `${project.origin}/${project.name}/${encodeURIComponent(title).replace(/%20/g, '_')}`
 
 const encodeScrapboxPath = (path: string): string =>
   path

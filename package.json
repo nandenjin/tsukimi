@@ -3,7 +3,7 @@
   "private": true,
   "version": "0.3.4",
   "type": "module",
-  "description": "Useful toolkit for scrapbox.io as browser extension",
+  "description": "Useful toolkit for cosen.se as browser extension",
   "scripts": {
     "dev": "vite",
     "build": "tsc && vite build",
