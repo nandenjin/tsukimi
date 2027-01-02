@@ -1,5 +1,24 @@
 # Changelog
 
+## [0.4.0](https://github.com/nandenjin/tsukimi/compare/v0.3.4...v0.4.0) (2027-01-02)
+
+
+### Features
+
+* Add "Copy as Markdown" ([02a92f2](https://github.com/nandenjin/tsukimi/commit/02a92f286949103df4773bcc85c13fa29f23ffe3))
+* Cross-platform support for Firefox ([#71](https://github.com/nandenjin/tsukimi/issues/71)) ([24a5a5b](https://github.com/nandenjin/tsukimi/commit/24a5a5b6697bb456be4667dbb89338e2cfd2c2f2))
+* Support origin `cosen.se` ([e031e97](https://github.com/nandenjin/tsukimi/commit/e031e9729e43f2afeb5edc3c33d70eb6f2e2d954))
+
+
+### Bug Fixes
+
+* **deps:** update react monorepo ([4c7d5d0](https://github.com/nandenjin/tsukimi/commit/4c7d5d083a723178e4e5909481e18e3ddf780cf1))
+* **deps:** update react monorepo ([8d68628](https://github.com/nandenjin/tsukimi/commit/8d68628835e2a58fb2d75cf42a288da18532fe0b))
+* **deps:** update react monorepo ([4b65320](https://github.com/nandenjin/tsukimi/commit/4b653207af661fe714adceff5ce693980caaa2f7))
+* **deps:** update react monorepo to v19.2.8 ([42ba12c](https://github.com/nandenjin/tsukimi/commit/42ba12c60d96fd08ded5bb4dcb5ecc1eaa209584))
+* **deps:** update react monorepo to v19.3.0 ([495526a](https://github.com/nandenjin/tsukimi/commit/495526abcdf4e94d59301634f8a7dcde4bfb4c4c))
+* **deps:** update react monorepo to v19.3.1 ([709a490](https://github.com/nandenjin/tsukimi/commit/709a4901d3d9108967653e332b7233da6bc78431))
+
 ## [0.3.4](https://github.com/nandenjin/tsukimi/compare/v0.3.3...v0.3.4) (2026-01-27)
 
 
