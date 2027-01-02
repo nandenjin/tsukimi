@@ -1,5 +1,4 @@
 import { defineConfig } from 'vite'
-import react from '@vitejs/plugin-react-swc'
 import { crx, defineManifest } from '@crxjs/vite-plugin'
 import tsConfigPaths from 'vite-tsconfig-paths'
 import consola from 'consola'
@@ -70,6 +69,6 @@ export default defineConfig((ctx) => {
     build: {
       target: ['chrome89', 'edge89', 'firefox89'],
     },
-    plugins: [tsConfigPaths(), react(), crx({ manifest, browser })],
+    plugins: [tsConfigPaths(), crx({ manifest, browser })],
   }
 })
